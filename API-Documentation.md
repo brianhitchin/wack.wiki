@@ -56,23 +56,58 @@ Logs in a current user with valid credentials and returns the current user’s i
     * Body:
         * ![loginbv](https://user-images.githubusercontent.com/63670745/232120491-bb6685ac-e925-4af5-af86-f129cad959a7.png)
 
-### USER AUTHORIZATION
+### Log Out
 
-All endpoints that require authorization
+Logs out the currently authenticated user.
 
-All endpoints that require a current user to be logged in with appropriate credentials.
-
-* Request: endpoints that require authorization
-* Error Response: Require authorization
-    * Status Code: 401
+* Request: 
+    * URL: /api/auth/logout
     * Headers:
         * Content-Type: application/json
     * Body:
         * ```
           {
-            "errors": ["Unauthorized"],
+            "message": "User logged out"
           }
           ```
 
+### Sign Up a User
+
+Creates a new user, logs them in as the current user, and returns the current user’s information..
+
+* Require Authentication: False
+* Request: 
+    * Method: POST
+    * URL: /api/auth/signup
+    * Headers:
+        * Content-Type: application/json
+    * Body:
+        * ```
+          {
+            "username": "example_username",
+            "first_name": "example_first_name"
+            "last_name": "example_last_name",
+            "email": "example_email@aa.io",
+            "password": "example_password"
+          }
+          ```
+* Successful Response:
+    * Status Code: 200
+    * Headers:
+        * Content-Type: application/json
+    * Body:
+        * ![signup](https://user-images.githubusercontent.com/63670745/232123683-02087f5e-bee6-4752-9dfd-17e7e26b67fc.png)
+* Error Response: Email already exists
+    * Status Code: 401
+    * Headers:
+        * Content-Type: application/json
+    * Body:
+        * ![signupemail](https://user-images.githubusercontent.com/63670745/232123771-a3e8d1e6-0eb9-494a-9e8f-6d6ea8d8fc7f.png)
+* Error Response: body validation errors
+    * Status Code: 400
+    * Headers:
+        * Content-Type: application/json
+    * Body:
+        * ![signupbv](https://user-images.githubusercontent.com/63670745/232123793-3552162f-c9b5-49d2-9414-ae932942a601.png)
 
 
