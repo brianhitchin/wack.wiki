@@ -265,3 +265,127 @@ Returns all channel information.
                ]
           }
           ```
+
+### Get all channels belonging to user
+
+Gets all channels belonging to the logged-in user.
+
+* Require Authentication: True
+* Request: 
+    * Method: GET
+    * URL: /api/channels/user
+    * Headers:
+        * Content-Type: application/json
+* Successful Response:
+    * Status Code: 200
+    * Headers:
+        * Content-Type: application/json
+    * Body:
+        * ```
+          {
+               "user_channels": [
+                 {
+                     "id": 1,
+                     "name": "Slack Channel Name",
+                     "is_private": false,
+                     "is_direct": false
+                  }
+               ]
+          }
+          ```
+
+### Get a single channel by id
+
+Gets a channel and all its details
+
+* Require Authentication: True
+* Request: 
+    * Method: GET
+    * URL: /api/channels/channel_id
+    * Headers:
+        * Content-Type: application/json
+* Successful Response:
+    * Status Code: 200
+    * Headers:
+        * Content-Type: application/json
+    * Body:
+        * ```
+          {
+             "single_channel": [
+                 {
+                     "id": 1,
+                     "name": "Slack Channel Name",
+                     "subject": "Set your slack description here!",
+                     "is_private": false,
+                     "is_direct": false,
+                     "created_at": "2021-11-19 20:39:36",
+                     "updated_at": "2021-11-19 20:39:36",
+                     "user_count": 3,
+                     "owner": "Demo-lition"
+                 }
+              ]
+          }
+          ```
+* Error Response: Channel does not exist with specified id
+    * Status Code: 404
+    * Headers:
+        * Content-Type: application/json
+    * Body:
+        * ```
+          {"message": "Resource not found"}
+         ```
+* Error Response: User does not have permission to view channel
+    * Status Code: 403
+    * Headers:
+        * Content-Type: application/json
+    * Body:
+        * ```
+          {"message": "Forbidden"}
+         ```
+
+### Create a new channel
+
+Gets a channel and all its details
+
+* Require Authentication: True
+* Request: 
+    * Method: GET
+    * URL: /api/channels/channel_id
+    * Headers:
+        * Content-Type: application/json
+    * Body:
+        * ```
+         {
+           "name": "New Channel Name",
+           "subject": "New Channel description",
+           "is_private": false,
+           "is_direct": false
+          }
+          ```
+* Successful Response:
+    * Status Code: 200
+    * Headers:
+        * Content-Type: application/json
+    * Body:
+        * ```
+          {
+            "id": 2,
+            "name": "New Channel Name",
+            "subject": "New Channel description",
+            "is_private": false,
+            "is_direct": false,
+            "created_at": "2021-11-19 20:39:36",
+            "updated_at": "2021-11-19 20:39:36"
+           }
+          ```
+* Error Response: Body validation error
+    * Status Code: 400
+    * Headers:
+        * Content-Type: application/json
+    * Body:
+        * ```
+          {
+            "message": "Resource not found",
+            "errors": "Please fill out all the fields."
+          }
+         ```
