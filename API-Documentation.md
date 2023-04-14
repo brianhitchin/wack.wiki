@@ -173,5 +173,68 @@ Returns user information.
     * Body:
         * ![userinfoerror](https://user-images.githubusercontent.com/63670745/232124481-a310633a-d6ab-462e-96a1-4b471db138bb.png)
 
+### Edit User
+
+Allows edit of user information.
+
+* Require Authentication: True
+* Request: 
+    * Method: PUT
+    * URL: /api/user/user_id
+    * Headers:
+        * Content-Type: application/json
+    * Body:
+        * ```
+          {
+            "first_name": "John"
+            "last_name": "Smith",
+            "email": "john.smith@gmail.com",
+            "avatar": "https://myaws.aws.com/mypic.jpg",
+            "bio": "I'm a student at the local university."
+          }
+          ```
+* Successful Response:
+    * Status Code: 200
+    * Headers:
+        * Content-Type: application/json
+    * Body:
+        * ```
+          {
+              "id": 3
+              "first_name": "John",
+              "last_name": "Smith",
+              "email": "john.smith@gmail.com",
+              "avatar": "https://myaws.aws.com/mypic.jpg",
+              "bio": "I'm a student at the local university."
+          }
+          ```
+* Error Response: Couldn't find a User with the specified id
+    * Status Code: 404
+    * Headers:
+        * Content-Type: application/json
+    * Body:
+        * ```
+          {
+              "message": "User couldn't be found",
+              "statusCode": 404
+          }
+          ```
+* Error Response: body validation errors
+    * Status Code: 400
+    * Headers:
+        * Content-Type: application/json
+    * Body:
+        * ```
+          {
+              "message": "Validation Error",
+              "statusCode": 400,
+              "errors": {
+              "first_name": "First name is required",
+              "last_name": "Last name is required",
+              "email": "Email is required",
+              }
+          } 
+          ```
+
 
 
