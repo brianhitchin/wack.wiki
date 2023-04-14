@@ -23,4 +23,5 @@
         * Sqlite (development)
         * PostgresSQL (production)
 
+Reference the [Readme](https://github.com/brianhitchin/wack/blob/main/README.md) for installation guide.
 Please explore further into the wiki to see the API route I/O, database schema, redux store shape, and more.
