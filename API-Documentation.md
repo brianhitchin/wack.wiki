@@ -236,5 +236,32 @@ Allows edit of user information.
           } 
           ```
 
+# Channels
 
+### Get all channels
 
+Returns all channel information.
+
+* Require Authentication: True
+* Request: 
+    * Method: GET
+    * URL: /api/channels/all
+    * Headers:
+        * Content-Type: application/json
+* Successful Response:
+    * Status Code: 200
+    * Headers:
+        * Content-Type: application/json
+    * Body:
+        * ```
+          {
+               "all_channels": [
+                 {
+                     "id": 1,
+                     "name": "Slack Channel Name",
+                     "is_private": false,
+                     "is_direct": false
+                  }
+               ]
+          }
+          ```
