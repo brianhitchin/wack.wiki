@@ -2,6 +2,7 @@
 
 ```
 store = {
+
     session: {},
 
     channels: {
