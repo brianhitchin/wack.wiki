@@ -333,7 +333,7 @@ Gets a channel and all its details
     * Body:
         * ```
           {"message": "Resource not found"}
-         ```
+          ```
 * Error Response: User does not have permission to view channel
     * Status Code: 403
     * Headers:
@@ -341,7 +341,7 @@ Gets a channel and all its details
     * Body:
         * ```
           {"message": "Forbidden"}
-         ```
+          ```
 
 ### Create a new channel
 
@@ -377,7 +377,7 @@ Gets a channel and all its details
             "created_at": "2021-11-19 20:39:36",
             "updated_at": "2021-11-19 20:39:36"
            }
-          ```
+           ```
 * Error Response: Body validation error
     * Status Code: 400
     * Headers:
@@ -388,4 +388,4 @@ Gets a channel and all its details
             "message": "Resource not found",
             "errors": "Please fill out all the fields."
           }
-         ```
+          ```
