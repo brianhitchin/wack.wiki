@@ -73,7 +73,7 @@ Logs out the currently authenticated user.
 
 ### Sign Up a User
 
-Creates a new user, logs them in as the current user, and returns the current user’s information..
+Creates a new user, logs them in as the current user, and returns the current user’s information.
 
 * Require Authentication: False
 * Request: 
@@ -98,7 +98,7 @@ Creates a new user, logs them in as the current user, and returns the current us
     * Body:
         * ![signup](https://user-images.githubusercontent.com/63670745/232123683-02087f5e-bee6-4752-9dfd-17e7e26b67fc.png)
 * Error Response: Email already exists
-    * Status Code: 401
+    * Status Code: 403
     * Headers:
         * Content-Type: application/json
     * Body:
@@ -109,5 +109,69 @@ Creates a new user, logs them in as the current user, and returns the current us
         * Content-Type: application/json
     * Body:
         * ![signupbv](https://user-images.githubusercontent.com/63670745/232123793-3552162f-c9b5-49d2-9414-ae932942a601.png)
+
+### Display All Users
+
+Returns all user information.
+
+* Require Authentication: True
+* Request: 
+    * Method: GET
+    * URL: /api/users
+    * Headers:
+        * Content-Type: application/json
+* Successful Response:
+    * Status Code: 200
+    * Headers:
+        * Content-Type: application/json
+    * Body:
+        * ![alluser](https://user-images.githubusercontent.com/63670745/232124914-0a0ed76e-58cc-4822-b383-c06d3d5b8266.png)
+
+### Display User by ID
+
+Returns user information.
+
+* Require Authentication: True
+* Request: 
+    * Method: GET
+    * URL: /api/users/user_id
+    * Headers:
+        * Content-Type: application/json
+* Successful Response:
+    * Status Code: 200
+    * Headers:
+        * Content-Type: application/json
+    * Body:
+        * ```
+{
+   "users": [
+       {
+           "avatar": "https://ca.slack-edge.com/T03GU501J-U0476TK99LH-61c6e53dbd3d-512",
+           "bio": "Hello, I'm Demo User.  Nice to meet you!",
+           "email": "demo@aa.io",
+           "first_name": "Demo",
+           "id": 1,
+           "last_name": "User",
+           "username": "Demo"
+       },
+       {
+           "avatar": "https://ca.slack-edge.com/T0266FRGM-UQ46QH94Z-gc24d346e359-512",
+           "bio": "Hello, I'm Marnie Jones.  Nice to meet you!",
+           "email": "marnie@aa.io",
+           "first_name": "Marnie",
+           "id": 2,
+           "last_name": "Jones",
+           "username": "marnie"
+       }
+   ]
+}
+          ```
+* Error Response: User does not exist with specified id
+    * Status Code: 404
+    * Headers:
+        * Content-Type: application/json
+    * Body:
+        * ![userinfoerror](https://user-images.githubusercontent.com/63670745/232124481-a310633a-d6ab-462e-96a1-4b471db138bb.png)
+
 
 
