@@ -349,8 +349,8 @@ Gets a channel and all its details
 
 * Require Authentication: True
 * Request: 
-    * Method: GET
-    * URL: /api/channels/channel_id
+    * Method: POST
+    * URL: /api/channels
     * Headers:
         * Content-Type: application/json
     * Body:
@@ -389,3 +389,113 @@ Gets a channel and all its details
             "errors": "Please fill out all the fields."
           }
           ```
+
+### Delete Channel
+
+Delete a channel belonging to an authorized user.
+
+* Require Authentication: True
+* Request: 
+    * Method: DELETE
+    * URL: /api/channels/channel_id
+    * Headers:
+        * Content-Type: application/json
+* Successful Response:
+    * Status Code: 200
+    * Headers:
+        * Content-Type: application/json
+    * Body:
+        * ```
+          {
+            "message": "Channel successfully deleted."
+           }
+           ```
+* Error Response: Channel does not exist with specified id
+    * Status Code: 404
+    * Headers:
+        * Content-Type: application/json
+    * Body:
+        * ```
+          {
+            "errors": "Resource not found"
+          }
+          ```
+* Error Response: User does not belong in the channel with specified id
+    * Status Code: 403
+    * Headers:
+        * Content-Type: application/json
+    * Body:
+        * ```
+          {
+            "errors": "Current user does not belong to the specified channel."
+          }
+          ```
+
+### Edit Channel
+
+Edit a channel belonging to the logged-in user.
+
+* Require Authentication: True
+* Request: 
+    * Method: PUT
+    * URL: /api/channels/channel_id
+    * Headers:
+        * Content-Type: application/json
+    * Body:
+        * ```
+          {
+            "name": "History Study Channel",
+            "subject": "Come study history with other history lovers",
+            "is_private": False,
+            "is_direct": False,
+          }
+          ```
+* Successful Response:
+    * Status Code: 200
+    * Headers:
+        * Content-Type: application/json
+    * Body:
+        * ```
+         {
+           "id": 1,
+           "name": "History Study Channel",
+           "subject": "Come study history with other history lovers",
+           "is_private": False,
+           "is_direct": False,
+           “created_at”: “TIMESTAMP”,
+           “updated_at”: “TIMESTAMP”
+          }
+          ```
+* Error Response: Body validation errors
+    * Status Code: 400
+    * Headers:
+        * Content-Type: application/json
+    * Body:
+        * ```
+          {
+            "message": "Validation Error",
+            "errors": {
+            "name": "Name is required",
+          }
+          ```
+* Error Response: Channel does not exist with specified id
+    * Status Code: 404
+    * Headers:
+        * Content-Type: application/json
+    * Body:
+        * ```
+          {
+            "errors": "Resource not found"
+          }
+          ```
+* Error Response: User does not belong in the channel with specified id
+    * Status Code: 403
+    * Headers:
+        * Content-Type: application/json
+    * Body:
+        * ```
+          {
+            "errors": "Current user does not belong to the specified channel."
+          }
+          ```
+
