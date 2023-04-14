@@ -499,3 +499,48 @@ Edit a channel belonging to the logged-in user.
           }
           ```
 
+# Reaction
+
+### Delete reaction
+
+Delete a reaction.
+
+* Require Authentication: True
+* Request: 
+    * Method: GET
+    * URL: /api/reactions/reaction_id
+    * Headers:
+        * Content-Type: application/json
+* Successful Response:
+    * Status Code: 200
+    * Headers:
+        * Content-Type: application/json
+    * Body:
+        * ```
+          {
+               "message": "Successfully deleted",
+               "status_code": 200
+          }
+          ```
+* Error Response: Reaction does not exist with specified id
+    * Status Code: 404
+    * Headers:
+        * Content-Type: application/json
+    * Body:
+        * ```
+          {
+            "errors": "Reaction could not be found",
+            "status_code": 404
+          }
+          ```
+* Error Response: Incorrect authorization
+    * Status Code: 403
+    * Headers:
+        * Content-Type: application/json
+    * Body:
+        * ```
+          {
+            "messages": "Forbidden"
+            "status_code": 403
+          }
+          ```
