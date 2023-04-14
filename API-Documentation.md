@@ -499,6 +499,172 @@ Edit a channel belonging to the logged-in user.
           }
           ```
 
+# Messages
+
+### Edit a message
+
+Edit a message.
+
+* Require Authentication: True
+* Request: 
+    * Method: PUT
+    * URL: /api/messages/message_id
+    * Headers:
+        * Content-Type: application/json
+    * Body:
+        * ```
+          {
+            "content": "example_content",
+            "is_pinned": true / false
+          }
+          ```
+* Successful Response:
+    * Status Code: 200
+    * Headers:
+        * Content-Type: application/json
+    * Body:
+        * ![msgedit](https://user-images.githubusercontent.com/63670745/232157107-d64e1faf-c715-4d19-adb8-b050a6cb9563.png)
+* Error Response: Message does not exist with specified id
+    * Status Code: 404
+    * Headers:
+        * Content-Type: application/json
+    * Body:
+        * ```
+          {
+            "errors": "Message could not be found",
+            "status_code": 404
+          }
+          ```
+* Error Response: Incorrect authorization
+    * Status Code: 403
+    * Headers:
+        * Content-Type: application/json
+    * Body:
+        * ```
+          {
+            "messages": "Forbidden"
+            "status_code": 403
+          }
+          ```
+
+### Delete a Message
+
+Delete a message belonging to an authorized user.
+
+* Require Authentication: True
+* Request: 
+    * Method: DELETE
+    * URL: /api/messages/message_id
+    * Headers:
+        * Content-Type: application/json
+* Successful Response:
+    * Status Code: 200
+    * Headers:
+        * Content-Type: application/json
+    * Body:
+        * ```
+          {
+            "message": "Successfully deleted."
+            "status_code": 200
+           }
+           ```
+* Error Response: Message does not exist with specified id
+    * Status Code: 404
+    * Headers:
+        * Content-Type: application/json
+    * Body:
+        * ```
+          {
+            "errors": "Message could not be found",
+            "status_code": 404
+          }
+          ```
+* Error Response: Incorrect authorization
+    * Status Code: 403
+    * Headers:
+        * Content-Type: application/json
+    * Body:
+        * ```
+          {
+            "messages": "Forbidden"
+            "status_code": 403
+          }
+          ```
+
+### Post a reaction to a message
+
+* Require Authentication: True
+* Request: 
+    * Method: POST
+    * URL: /api/messages/message_id/reactions
+    * Headers:
+        * Content-Type: application/json
+    * Body:
+        * ```
+          {
+            "reaction": "example_reaction",
+          }
+          ```
+* Successful Response:
+    * Status Code: 200
+    * Headers:
+        * Content-Type: application/json
+    * Body:
+        * ```
+          {
+            "id": "example_id",
+            "user_id": "example_user_id",
+            "message_id": "example_message_id",
+            "reaction": "example_reaction",
+           }
+           ```
+* Error Response: Message does not exist with specified id
+    * Status Code: 404
+    * Headers:
+        * Content-Type: application/json
+    * Body:
+        * ```
+          {
+            "errors": "Message could not be found",
+            "status_code": 404
+          }
+          ```
+* Error Response: Unauthorized reaction
+    * Status Code: 400
+    * Headers:
+        * Content-Type: application/json
+    * Body:
+        * ```
+          {
+            "messages": "Failed to post reaction"
+          }
+          ```
+### Get reactions to a message
+
+* Require Authentication: True
+* Request: 
+    * Method: GET
+    * URL: /api/messages/message_id/reactions
+    * Headers:
+        * Content-Type: application/json
+* Successful Response:
+    * Status Code: 200
+    * Headers:
+        * Content-Type: application/json
+    * Body:
+        * ![reactions](https://user-images.githubusercontent.com/63670745/232158228-59a31952-7414-4837-8a39-470f32884e63.png)
+* Error Response: Message does not exist with specified id
+    * Status Code: 404
+    * Headers:
+        * Content-Type: application/json
+    * Body:
+        * ```
+          {
+            "errors": "Message could not be found",
+            "status_code": 404
+          }
+          ```
+
 # Reaction
 
 ### Delete reaction
