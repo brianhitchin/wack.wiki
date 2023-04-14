@@ -143,28 +143,28 @@ Returns user information.
         * Content-Type: application/json
     * Body:
         * ```
-{
-   "users": [
-       {
-           "avatar": "https://ca.slack-edge.com/T03GU501J-U0476TK99LH-61c6e53dbd3d-512",
-           "bio": "Hello, I'm Demo User.  Nice to meet you!",
-           "email": "demo@aa.io",
-           "first_name": "Demo",
-           "id": 1,
-           "last_name": "User",
-           "username": "Demo"
-       },
-       {
-           "avatar": "https://ca.slack-edge.com/T0266FRGM-UQ46QH94Z-gc24d346e359-512",
-           "bio": "Hello, I'm Marnie Jones.  Nice to meet you!",
-           "email": "marnie@aa.io",
-           "first_name": "Marnie",
-           "id": 2,
-           "last_name": "Jones",
-           "username": "marnie"
-       }
-   ]
-}
+          {
+             "users": [
+                 {
+                     "avatar": "https://ca.slack-edge.com/T03GU501J-U0476TK99LH-61c6e53dbd3d-512",
+                     "bio": "Hello, I'm Demo User.  Nice to meet you!",
+                     "email": "demo@aa.io",
+                     "first_name": "Demo",
+                     "id": 1,
+                     "last_name": "User",
+                     "username": "Demo"
+                 },
+                 {
+                     "avatar": "https://ca.slack-edge.com/T0266FRGM-UQ46QH94Z-gc24d346e359-512",
+                     "bio": "Hello, I'm Marnie Jones.  Nice to meet you!",
+                     "email": "marnie@aa.io",
+                     "first_name": "Marnie",
+                     "id": 2,
+                     "last_name": "Jones",
+                     "username": "marnie"
+                  }
+              ]
+          }
           ```
 * Error Response: User does not exist with specified id
     * Status Code: 404
