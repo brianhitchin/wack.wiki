@@ -499,6 +499,66 @@ Edit a channel belonging to the logged-in user.
           }
           ```
 
+### Get channel messages
+
+Get all messages belonging to a channel.
+
+* Require Authentication: True
+* Request: 
+    * Method: GET
+    * URL: /api/channels/channel_id/messages
+    * Headers:
+        * Content-Type: application/json
+* Successful Response:
+    * Status Code: 200
+    * Headers:
+        * Content-Type: application/json
+    * Body:
+        * ![channelmessages](https://user-images.githubusercontent.com/63670745/232158844-14f2daf8-df7a-4a9a-8ed9-1f31abd3b083.png)
+
+### Create a channel message
+
+Create a message belonging to a channel.
+
+* Require Authentication: True
+* Request: 
+    * Method: POST
+    * URL: /api/channels/channel_id
+    * Headers:
+        * Content-Type: application/json
+    * Body:
+        * ```
+          {
+              "content": "example_content",
+              "is_pinned": true / false
+          }
+          ```
+* Successful Response:
+    * Status Code: 200
+    * Headers:
+        * Content-Type: application/json
+    * Body:
+        * ```
+          {
+            "id": message_id,
+            "user_id": user_id,
+            "channel_id": channel_id,
+            "content": content,
+            "is_pinned": true / false,
+            "created_at": time of creation,
+            "updated_at": time of update
+          }
+          ```
+* Error Response: Body validation errors
+    * Status Code: 400
+    * Headers:
+        * Content-Type: application/json
+    * Body:
+        * ```
+          {
+            "message": "Failed to create message",
+          }
+          ```
 # Messages
 
 ### Edit a message
