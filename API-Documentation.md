@@ -322,8 +322,8 @@ Gets a channel and all its details
                           "id": 1,
                           "last_name": "Usersdfgsdfg",
                           "username": "Demo"
+                       },
                  },
-                 {
                      "id": 1,
                      "name": "Slack Channel Name",
                      "subject": "Set your slack description here!",
