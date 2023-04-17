@@ -313,6 +313,17 @@ Gets a channel and all its details
           {
              "single_channel": [
                  {
+                     "Members": {
+                         "1": {
+                          "avatar": "https://ca.slack-edge.com/T0266FRGM-UQ46QH94Z-gc24d346e359-512",
+                          "bio": "Hello, ",
+                          "email": "demo@aa.io",
+                          "first_name": "Demosdfgsdfg",
+                          "id": 1,
+                          "last_name": "Usersdfgsdfg",
+                          "username": "Demo"
+                 },
+                 {
                      "id": 1,
                      "name": "Slack Channel Name",
                      "subject": "Set your slack description here!",
